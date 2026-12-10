@@ -17,6 +17,27 @@ function getComputerChoice(){
     }
 }
 
-vee = getComputerChoice();
+/*vee = getComputerChoice();
+
+console.log(vee);*/
+
+function getHumanChoice(){
+
+    let choice = prompt("What is your choice? (1-Rock 2-Scissors 3 - Paper");
+
+    let chosen = parseInt (choice);
+
+    if (chosen == 1){
+        return "Rock";
+    }
+    else if (chosen == 2){
+        return "Scissors";
+    }
+    else{
+        return "Paper";
+    }
+}
+
+vee = getHumanChoice();
 
 console.log(vee);
