@@ -1,43 +1,54 @@
 
+function getComputerChoice() {
+    const choices = ["rock", "paper", "scissors"];
+    const randomIndex = Math.floor(Math.random() * 3);
+    return choices[randomIndex];
+}
 
-function getComputerChoice(){
+function getHumanChoice() {
+    let choice = prompt("Choose rock, paper or scissors");
+    return choice.toLowerCase().trim();
+}
 
-    let rand = (Math.floor(Math.random() * 90) + 1);
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
 
-    //console.log(rand);
-    
-    if (rand < 30){
-        return "Scissors";
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            console.log("It's a draw!");
+        }
+        else if (
+            (humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "paper")
+        ) {
+            humanScore++;
+            console.log("You win this round!");
+        }
+        else {
+            computerScore++;
+            console.log("Computer wins this round!");
+        }
+
+        console.log(`Human: ${humanScore} | Computer: ${computerScore}`);
     }
-    else if (30 <= rand >= 60) {
-        return "Paper";
+
+    // Play five rounds
+    for (let i = 0; i < 5; i++) {
+        playRound(getHumanChoice(), getComputerChoice());
     }
-    else{
-        return "Rock"
+
+    // Declare the overall winner
+    if (humanScore > computerScore) {
+        console.log("You won the game!");
+    }
+    else if (computerScore > humanScore) {
+        console.log("Computer won the game!");
+    }
+    else {
+        console.log("The game is a draw!");
     }
 }
 
-/*vee = getComputerChoice();
-
-console.log(vee);*/
-
-function getHumanChoice(){
-
-    let choice = prompt("What is your choice? (1-Rock 2-Scissors 3 - Paper");
-
-    let chosen = parseInt (choice);
-
-    if (chosen == 1){
-        return "Rock";
-    }
-    else if (chosen == 2){
-        return "Scissors";
-    }
-    else{
-        return "Paper";
-    }
-}
-
-vee = getHumanChoice();
-
-console.log(vee);
+playGame();
